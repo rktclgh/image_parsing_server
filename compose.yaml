@@ -16,7 +16,7 @@ services:
       IMAGE_PARSER_VLM_MODE: ${IMAGE_PARSER_VLM_MODE:-resident}
       IMAGE_PARSER_MAX_CONCURRENT_GENERATIONS: ${IMAGE_PARSER_MAX_CONCURRENT_GENERATIONS:-1}
     ports:
-      - "${IMAGE_PARSER_PORT:-8000}:8000"
+      - "${IMAGE_PARSER_BIND:-127.0.0.1}:${IMAGE_PARSER_PORT:-8000}:8000"
     volumes:
       - hf-cache:/models/huggingface
     gpus:
