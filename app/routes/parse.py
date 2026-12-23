@@ -45,7 +45,9 @@ def get_compact_parse_service(
 @router.post("/v1/parse/compact", response_model=CompactParseResponse)
 async def parse_compact(
     file: UploadFile = File(...),
+    settings: Settings = Depends(get_settings),
     service: CompactParseService = Depends(get_compact_parse_service),
 ) -> CompactParseResponse:
-    data = await file.read()
+    # One byte past the limit is enough for validation to reject an oversized upload.
+    data = await file.read(settings.max_upload_bytes + 1)
     return await service.parse_image(data)

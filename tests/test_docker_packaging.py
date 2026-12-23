@@ -35,6 +35,11 @@ def test_compose_requests_one_gpu_and_one_worker() -> None:
     assert "required:" not in gpu_device_request
 
 
+def test_unauthenticated_api_is_published_on_loopback_by_default() -> None:
+    assert '"${IMAGE_PARSER_BIND:-127.0.0.1}:${IMAGE_PARSER_PORT:-8000}:8000"' in _read("compose.yaml")
+    assert "IMAGE_PARSER_BIND=127.0.0.1" in _read(".env.example")
+
+
 def test_env_example_documents_resident_safe_defaults() -> None:
     env_example = _read(".env.example")
 

@@ -25,6 +25,7 @@ Compose can start with its checked-in defaults when `.env` is absent, but copyin
 
 Important defaults:
 
+- `IMAGE_PARSER_BIND=127.0.0.1`. The API has no authentication, so publish it only on loopback or a private interface that the caller can reach.
 - `IMAGE_PARSER_VLM_MODE=resident`
 - `IMAGE_PARSER_MODEL_LOAD_ON_STARTUP` is intentionally unset by Docker/Compose; the app derives startup loading from `IMAGE_PARSER_VLM_MODE` unless you explicitly override it.
 - `IMAGE_PARSER_MAX_CONCURRENT_GENERATIONS=1`
